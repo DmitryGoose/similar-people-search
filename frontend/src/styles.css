@@ -89,6 +89,8 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spac
 .spinner span { width: 38px; height: 38px; border: 3px solid #bed095; border-top-color: var(--green); border-radius: 50%; animation: spin .9s linear infinite; }
 .analysis h2 { font-size: 28px; }.progress { max-width: 500px; height: 4px; margin: 28px auto 16px; overflow: hidden; border-radius: 5px; background: #e2e8df; }.progress span { display: block; height: 100%; background: var(--green); transition: width .25s; }
 .step-row { max-width: 500px; margin: auto; display: flex; justify-content: space-between; color: #9aa49e; font-size: 10px; }.step-row .active { color: var(--green); font-weight: 700; }
+.progress.is-loading span { width: 36%; animation: analysis-progress 1.5s ease-in-out infinite; }
+@keyframes analysis-progress { from { transform: translateX(-100%); } to { transform: translateX(278%); } }
 
 .results { background: #f4f6f1; }
 .summary-card { display: flex; gap: 13px; align-items: start; margin: -10px 0 27px; padding: 17px 20px; border: 1px solid #dce6c5; border-radius: 13px; color: var(--green-dark); background: #f8fbeF; }
@@ -101,6 +103,7 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; letter-spac
 .portrait::before { width: 120px; height: 148px; bottom: -18px; background: rgba(255,255,255,.45); border-radius: 55% 55% 44% 44%; }
 .portrait::after { width: 73px; height: 92px; top: 40px; background: rgba(255,255,255,.7); box-shadow: 0 -17px 0 -4px rgba(25,35,31,.35); }
 .portrait span { position: relative; z-index: 2; margin-top: 62px; color: rgba(25,35,31,.6); font: 600 20px 'Playfair Display'; }
+.portrait img { position: absolute; z-index: 2; width: 100%; height: 100%; object-fit: contain; background: #e6e8e1; }
 .portrait small { position: absolute; z-index: 3; top: 15px; left: 15px; padding: 6px 9px; border-radius: 20px; background: rgba(255,255,255,.75); font-size: 9px; font-weight: 800; }
 .portrait.amber { background: linear-gradient(145deg, #d8b37d, #876c50); }.portrait.blue { background: linear-gradient(145deg, #aabed0, #61798b); }.portrait.violet { background: linear-gradient(145deg, #c2b1cf, #73647d); }
 .person-content { padding: 21px; }.person-title { display: flex; justify-content: space-between; gap: 10px; }.person-title h3 { margin: 0; font-size: 16px; letter-spacing: -.03em; }.person-title p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }

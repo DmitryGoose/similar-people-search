@@ -1,67 +1,35 @@
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 
 type Person = {
-  id: string
+  personId: string
   name: string
   occupation: string
   score: number
-  initials: string
-  tone: string
-  traits: string[]
+  portraitUrl: string
   explanation: string
-  source: { title: string; url: string; checkedAt: string }
+  sources: [{ title: string; url: string; checkedAt: string }]
 }
 
-const people: Person[] = [
-  {
-    id: 'person-01',
-    name: 'Александр Петров',
-    occupation: 'актёр театра и кино',
-    score: 91,
-    initials: 'АП',
-    tone: 'amber',
-    traits: ['овальная форма лица', 'выраженные скулы', 'тёмные волосы'],
-    explanation: 'Наиболее близкое сочетание формы лица, линии бровей и короткой текстурной стрижки.',
-    source: { title: 'Профиль публичной персоны — демонстрационный источник', url: 'https://example.com/person-01', checkedAt: '16.10.2026' },
-  },
-  {
-    id: 'person-02',
-    name: 'Иван Янковский',
-    occupation: 'актёр',
-    score: 84,
-    initials: 'ИЯ',
-    tone: 'blue',
-    traits: ['линия челюсти', 'посадка глаз', 'форма причёски'],
-    explanation: 'Похожий силуэт лица и пропорции верхней части; различается форма подбородка.',
-    source: { title: 'Профиль публичной персоны — демонстрационный источник', url: 'https://example.com/person-02', checkedAt: '16.10.2026' },
-  },
-  {
-    id: 'person-03',
-    name: 'Марк Эйдельштейн',
-    occupation: 'актёр',
-    score: 76,
-    initials: 'МЭ',
-    tone: 'violet',
-    traits: ['вытянутый овал', 'брови', 'общий типаж'],
-    explanation: 'Совпадает вытянутый овал и контраст черт; причёска и линия носа отличаются.',
-    source: { title: 'Профиль публичной персоны — демонстрационный источник', url: 'https://example.com/person-03', checkedAt: '16.10.2026' },
-  },
-]
+type SearchResult = { gallerySize: number; results: Person[] }
 
 const maxSize = 10 * 1024 * 1024
 const allowed = ['image/jpeg', 'image/png', 'image/webp']
+const tones = ['amber', 'blue', 'violet']
+const formatScore = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 })
 
 function App() {
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [error, setError] = useState('')
   const [status, setStatus] = useState<'idle' | 'ready' | 'loading' | 'done'>('idle')
-  const [step, setStep] = useState(0)
+  const [result, setResult] = useState<SearchResult | null>(null)
   const [source, setSource] = useState<Person | null>(null)
   const [saved, setSaved] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const requestRef = useRef<AbortController | null>(null)
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+  useEffect(() => () => requestRef.current?.abort(), [])
 
   const validate = (next: File) => {
     if (!allowed.includes(next.type)) return 'Поддерживаются только JPG, PNG и WebP.'
@@ -76,11 +44,14 @@ function App() {
       setError(message)
       return
     }
-    if (preview) URL.revokeObjectURL(preview)
+    requestRef.current?.abort()
+    requestRef.current = null
     setFile(next)
     setPreview(URL.createObjectURL(next))
     setError('')
     setSaved(false)
+    setResult(null)
+    setSource(null)
     setStatus('ready')
   }
 
@@ -91,33 +62,55 @@ function App() {
   }
 
   const clear = () => {
-    if (preview) URL.revokeObjectURL(preview)
+    requestRef.current?.abort()
+    requestRef.current = null
     setFile(null)
     setPreview('')
     setError('')
     setSaved(false)
+    setResult(null)
     setSource(null)
     setStatus('idle')
     if (inputRef.current) inputRef.current.value = ''
   }
 
   const search = async () => {
-    if (!file) return
+    if (!file || requestRef.current) return
+    const controller = new AbortController()
+    requestRef.current = controller
+    const body = new FormData()
+    body.append('image', file)
+    setError('')
+    setResult(null)
+    setSaved(false)
     setStatus('loading')
-    setStep(0)
-    for (let i = 0; i < 3; i += 1) {
-      setStep(i)
-      await new Promise((resolve) => window.setTimeout(resolve, 620))
+    try {
+      const response = await fetch('/api/v1/search', { method: 'POST', body, signal: controller.signal })
+      const data: SearchResult | { message: string } | null = await response.json().catch(() => null)
+      if (requestRef.current !== controller) return
+      if (!response.ok || !data || !('results' in data)) {
+        setError(data && 'message' in data ? data.message : 'Сервис поиска недоступен. Попробуйте ещё раз.')
+        setStatus('ready')
+        return
+      }
+      setResult(data)
+      setStatus('done')
+    } catch {
+      if (requestRef.current !== controller || controller.signal.aborted) return
+      setError('Не удалось подключиться к сервису поиска. Попробуйте ещё раз.')
+      setStatus('ready')
+    } finally {
+      if (requestRef.current === controller) requestRef.current = null
     }
-    setStatus('done')
   }
 
   const saveCollection = () => {
-    localStorage.setItem('lookalike-demo-collection', JSON.stringify(people.map(({ id, name, score }) => ({ id, name, score }))))
+    if (!result?.results.length) return
+    localStorage.setItem('lookalike-collection', JSON.stringify(result.results.map(({ personId, name, score }) => (
+      { id: personId, name, score }
+    ))))
     setSaved(true)
   }
-
-  const steps = ['Описываем нейтральные признаки', 'Ищем по корпусу с BM25', 'Готовим объяснение и источники']
 
   return (
     <div className="app-shell">
@@ -138,10 +131,10 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">Визуальные референсы для кастинга</p>
             <h1>Найдите публичных людей с похожим <em>типажом</em></h1>
-            <p className="lead">Загрузите портрет — получите объяснимую подборку с оценкой релевантности и источниками за несколько секунд.</p>
+            <p className="lead">Загрузите портрет — получите подборку визуальных референсов со ссылками на источники.</p>
             <div className="trust-row">
               <span><b>01</b> Только публичные персоны</span>
-              <span><b>02</b> Объяснимый результат</span>
+              <span><b>02</b> Поиск по фотографии</span>
               <span><b>03</b> Фото не сохраняется</span>
             </div>
           </div>
@@ -182,7 +175,7 @@ function App() {
                 <>
                   <p className="panel-label">Выбранный файл</p>
                   <div className="file-row"><span className="file-icon">IMG</span><div><strong>{file.name}</strong><small>{(file.size / 1024 / 1024).toFixed(2)} МБ · готово к анализу</small></div></div>
-                  <div className="privacy-note"><span>◈</span><p><strong>Локальное превью</strong><br />В прототипе изображение не покидает ваш браузер.</p></div>
+                  <div className="privacy-note"><span>◈</span><p><strong>Локальное превью</strong><br />Фото отправится на анализ после нажатия кнопки.</p></div>
                   <button className="primary-button" onClick={search} disabled={status === 'loading'}>{status === 'loading' ? 'Анализируем…' : 'Найти похожих'}<span>→</span></button>
                   <button className="text-button" onClick={clear}>Удалить и выбрать другое фото</button>
                 </>
@@ -191,7 +184,7 @@ function App() {
                   <p className="panel-label">Что вы получите</p>
                   <ol className="benefits">
                     <li><span>1</span><div><strong>Короткую подборку</strong><p>До пяти релевантных публичных персон.</p></div></li>
-                    <li><span>2</span><div><strong>Причины сходства</strong><p>Какие наблюдаемые признаки совпали.</p></div></li>
+                    <li><span>2</span><div><strong>Визуальное сходство</strong><p>Карточки упорядочены по близости портретов.</p></div></li>
                     <li><span>3</span><div><strong>Проверяемые источники</strong><p>Ссылка и дата проверки для каждой карточки.</p></div></li>
                   </ol>
                 </>
@@ -204,29 +197,31 @@ function App() {
         {status === 'loading' && (
           <section className="analysis" aria-live="polite">
             <div className="spinner"><span /></div>
-            <p className="eyebrow">Демонстрационный анализ</p>
-            <h2>{steps[step]}</h2>
-            <div className="progress"><span style={{ width: `${(step + 1) * 33.34}%` }} /></div>
-            <div className="step-row">{steps.map((item, index) => <span className={index <= step ? 'active' : ''} key={item}>{index < step ? '✓' : index + 1} {item.split(' ')[0]}</span>)}</div>
+            <p className="eyebrow">Анализ изображения</p>
+            <h2>Ищем похожие типажи</h2>
+            <div className="progress is-loading" aria-hidden="true"><span /></div>
           </section>
         )}
 
-        {status === 'done' && (
+        {status === 'done' && result && (
           <section className="results" aria-live="polite">
             <div className="section-heading result-heading">
               <span className="section-number">02</span>
-              <div><p className="eyebrow">Результат поиска</p><h2>Похожие типажи</h2></div>
-              <p>Демо-выдача отсортирована по релевантности. Процент не означает вероятность идентичности или родства.</p>
+              <div><p className="eyebrow">Результат поиска</p><h2>{result.results.length ? 'Похожие типажи' : 'Совпадений не найдено'}</h2></div>
+              <p>Карточки отсортированы по близости портретов в векторном поиске.</p>
             </div>
-            <div className="summary-card"><span>✦</span><p><strong>Общее в подборке:</strong> овальная форма лица, выраженная линия скул, тёмные волосы и близкая посадка глаз.</p></div>
+            <div className="summary-card"><span>✦</span><p><strong>Портретов в корпусе:</strong> {result.gallerySize}</p></div>
             <div className="result-grid">
-              {people.map((person, index) => (
-                <article className="person-card" key={person.id}>
-                  <div className={`portrait ${person.tone}`}><span>{person.initials}</span><small>#{index + 1}</small></div>
+              {result.results.map((person, index) => (
+                <article className="person-card" key={person.personId}>
+                  <div className={`portrait ${tones[index % tones.length]}`}>
+                    <span>{person.name.split(' ').slice(0, 2).map((word) => word[0]).join('')}</span>
+                    <img src={person.portraitUrl} alt={person.name} loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
+                    <small>#{index + 1}</small>
+                  </div>
                   <div className="person-content">
-                    <div className="person-title"><div><h3>{person.name}</h3><p>{person.occupation}</p></div><strong>{person.score}%<small>релевантность</small></strong></div>
-                    <div className="score-track"><span style={{ width: `${person.score}%` }} /></div>
-                    <div className="trait-list">{person.traits.map((trait) => <span key={trait}>{trait}</span>)}</div>
+                    <div className="person-title"><div><h3>{person.name}</h3><p>{person.occupation}</p></div><strong>{formatScore.format(person.score)}<small>сходство</small></strong></div>
+                    <div className="score-track" aria-hidden="true"><span style={{ width: `${100 * Math.max(0, person.score)}%` }} /></div>
                     <p className="explanation">{person.explanation}</p>
                     <button className="card-button" onClick={() => setSource(person)}>Источник и детали <span>↗</span></button>
                   </div>
@@ -234,18 +229,18 @@ function App() {
               ))}
             </div>
             <div className="result-actions">
-              <button className="primary-button" onClick={saveCollection}>{saved ? 'Подборка сохранена ✓' : 'Сохранить подборку'}</button>
+              {result.results.length > 0 && <button className="primary-button" onClick={saveCollection}>{saved ? 'Подборка сохранена ✓' : 'Сохранить подборку'}</button>}
               <button className="secondary-button" onClick={clear}>Попробовать другое фото</button>
             </div>
           </section>
         )}
 
         <section className="how" id="how">
-          <div><p className="eyebrow">Под капотом</p><h2>От портрета к объяснимой выдаче</h2></div>
+          <div><p className="eyebrow">Под капотом</p><h2>От портрета к подборке</h2></div>
           <div className="how-grid">
-            <article><span>01</span><h3>Описание</h3><p>Vision-модель превращает фото в нейтральное текстовое описание наблюдаемых черт.</p></article>
-            <article><span>02</span><h3>Поиск BM25</h3><p>Самостоятельный индекс ранжирует документы проверенного корпуса публичных персон.</p></article>
-            <article><span>03</span><h3>Объяснение</h3><p>LLM формулирует сходства только по найденным документам и прикладывает источники.</p></article>
+            <article><span>01</span><h3>Обработка фото</h3><p>Детектор находит лицо и выделяет область портрета.</p></article>
+            <article><span>02</span><h3>Векторный поиск</h3><p>Модель DINOv2 превращает портрет в вектор. Поиск сравнивает его с векторами корпуса.</p></article>
+            <article><span>03</span><h3>Источник</h3><p>Каждая карточка ведёт к архиву, где опубликован исходный портрет.</p></article>
           </div>
         </section>
 
@@ -264,9 +259,8 @@ function App() {
             <p className="eyebrow">Источник результата</p>
             <h2 id="source-title">{source.name}</h2>
             <p>{source.explanation}</p>
-            <dl><div><dt>Документ</dt><dd>{source.source.title}</dd></div><div><dt>Проверен</dt><dd>{source.source.checkedAt}</dd></div><div><dt>Статус</dt><dd>Демонстрационные данные</dd></div></dl>
-            <p className="modal-note">В рабочей версии здесь будет ссылка на реальный проверенный источник корпуса. Текущая ссылка не ведёт на профиль и используется только для проверки интерфейса.</p>
-            <a className="primary-button link-button" href={source.source.url} target="_blank" rel="noreferrer">Открыть демо-ссылку <span>↗</span></a>
+            <dl><div><dt>Документ</dt><dd>{source.sources[0].title}</dd></div><div><dt>Проверен</dt><dd>{source.sources[0].checkedAt}</dd></div></dl>
+            <a className="primary-button link-button" href={source.sources[0].url} target="_blank" rel="noreferrer">Открыть источник <span>↗</span></a>
           </section>
         </div>
       )}

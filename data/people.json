@@ -1,0 +1,458 @@
+[
+  {
+    "id": "D01",
+    "name": "Джордж Вашингтон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "George Washington"
+    ],
+    "visualDescription": "Светлые волосы с боковыми локонами, высокий открытый лоб. Тёмный сюртук, светлое жабо. Сидит у стола.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a09915/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/01-washington.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D02",
+    "name": "Джон Адамс",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "John Adams"
+    ],
+    "visualDescription": "Светлые волосы с боковыми локонами, высокий открытый лоб. Тёмный сюртук, светлое жабо. Голова в три четверти, взгляд к зрителю.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53276/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/02-adams.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D03",
+    "name": "Томас Джефферсон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Thomas Jefferson"
+    ],
+    "visualDescription": "Светлые волнистые волосы открывают высокий лоб. Тёмный сюртук, светлая рубашка. Сидит за столом, руки сложены.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppmsca.15708/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/03-jefferson.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D04",
+    "name": "Джон Куинси Адамс",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "John Quincy Adams"
+    ],
+    "visualDescription": "Лысина на макушке, короткие волосы по бокам. Высокий воротник, светлый шейный платок, тёмный сюртук.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3c17119/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/06-adams.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D05",
+    "name": "Эндрю Джексон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Andrew Jackson"
+    ],
+    "visualDescription": "Светлые волнистые волосы приподняты у лба и зачёсаны назад. Вытянутое лицо, высокий тёмный воротник, взгляд в сторону.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3c17120/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/07-jackson.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D06",
+    "name": "Мартин Ван Бюрен",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Martin Van Buren"
+    ],
+    "visualDescription": "Лысина на макушке, светлые пышные волосы и густые бакенбарды по бокам. Тёмный сюртук, взгляд к зрителю.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53282/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/08-van-buren.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D07",
+    "name": "Джон Тайлер",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "John Tyler"
+    ],
+    "visualDescription": "Волнистые волосы с боковыми локонами. Вытянутое лицо, высокий воротник, крупный тёмный шейный бант.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53283/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/10-tyler.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D08",
+    "name": "Миллард Филлмор",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Millard Fillmore"
+    ],
+    "visualDescription": "Светлые волосы зачёсаны набок, высокий лоб. Широкое лицо, тёмный сюртук и жилет. Сидит, руки на коленях и кресле.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53286/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/13-fillmore.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D09",
+    "name": "Авраам Линкольн",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Abraham Lincoln"
+    ],
+    "visualDescription": "Тёмные волосы с боковым пробором. Вытянутое лицо, короткая борода без усов. Тёмный пиджак и галстук-бабочка.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppmsca.19301/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/16-lincoln.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D10",
+    "name": "Эндрю Джонсон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Andrew Johnson"
+    ],
+    "visualDescription": "Волосы зачёсаны назад, густые брови. Тёмный сюртук, жилет и галстук-бабочка. Серьёзное выражение.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53290/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/17-johnson.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D11",
+    "name": "Улисс Грант",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Улисс Симпсон Грант",
+      "Ulysses S. Grant"
+    ],
+    "visualDescription": "Короткие тёмные волосы с боковым пробором. Короткая борода и усы. Портрет в военном мундире, рука спрятана за бортом.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a05520/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/18-grant.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D12",
+    "name": "Ратерфорд Хейс",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Ратерфорд Бёрчард Хейс",
+      "Rutherford B. Hayes"
+    ],
+    "visualDescription": "Длинная густая борода и усы. Волосы зачёсаны набок, лоб открыт. Тёмный пиджак и жилет, взгляд к зрителю.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53292/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/19-hayes.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D13",
+    "name": "Джеймс Гарфилд",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "James A. Garfield"
+    ],
+    "visualDescription": "Длинная густая борода и усы. Залысины, короткие волосы по бокам. Тёмный пиджак, голова в три четверти.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53293/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/20-garfield.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D14",
+    "name": "Честер Артур",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Chester A. Arthur"
+    ],
+    "visualDescription": "Густые усы соединяются с бакенбардами, подбородок выбрит. Короткие волнистые волосы, тёмный сюртук.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53294/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/21-arthur.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D15",
+    "name": "Гровер Кливленд",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Grover Cleveland"
+    ],
+    "visualDescription": "Густые усы, подбородок выбрит. Волосы зачёсаны назад, высокий лоб. Тёмный пиджак, голова в профиль.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3b37829/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/22-24-cleveland.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D16",
+    "name": "Бенджамин Гаррисон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Benjamin Harrison"
+    ],
+    "visualDescription": "Длинная густая борода и усы. Светлые волосы зачёсаны набок. Тёмный пиджак, сидит за столом, взгляд в сторону.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a10254/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/23-harrison.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D17",
+    "name": "Уильям Мак-Кинли",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Уильям Маккинли",
+      "William McKinley"
+    ],
+    "visualDescription": "Высокий открытый лоб, короткие волосы по бокам и глубокие залысины. Тёмный пиджак и галстук-бабочка, серьёзное выражение.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a10814/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/25-mckinley.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D18",
+    "name": "Теодор Рузвельт",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Theodore Roosevelt"
+    ],
+    "visualDescription": "Густые усы, подбородок выбрит. Круглые очки пенсне, короткие волосы с боковым пробором. Голову держит прямо, на нём пиджак и жилет.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53299/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/26-roosevelt.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D19",
+    "name": "Уильям Говард Тафт",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "William Howard Taft"
+    ],
+    "visualDescription": "Густые усы с приподнятыми концами, подбородок выбрит. Широкое лицо, короткие волосы с боковым пробором. Пиджак и жилет.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53300/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/27-taft.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D20",
+    "name": "Вудро Вильсон",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Woodrow Wilson"
+    ],
+    "visualDescription": "Короткие волосы с боковым пробором. Вытянутое лицо, высокий воротник, тёмный пиджак и галстук. Взгляд в сторону.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a55007/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/28-wilson.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D21",
+    "name": "Уоррен Гардинг",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Warren G. Harding"
+    ],
+    "visualDescription": "Светлые короткие волосы зачёсаны набок. Густые брови, серьёзное выражение. Тёмный пиджак, портрет крупным планом.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53301/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/29-harding.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D22",
+    "name": "Герберт Гувер",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Herbert Hoover"
+    ],
+    "visualDescription": "Короткие волосы с боковым пробором. Широкое лицо, высокий лоб. Тёмный пиджак, светлый галстук, голова в три четверти.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a25105/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/31-hoover.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D23",
+    "name": "Франклин Рузвельт",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Франклин Делано Рузвельт",
+      "Franklin D. Roosevelt"
+    ],
+    "visualDescription": "Короткие волосы зачёсаны назад, высокий лоб. Тёмный костюм и нагрудный платок. Голова в профиль, взгляд в сторону.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3c17121/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/32-roosevelt.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D24",
+    "name": "Гарри Трумэн",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Harry S. Truman"
+    ],
+    "visualDescription": "Круглые очки в тонкой оправе. Короткие волосы зачёсаны набок. Светлый пиджак, полосатый галстук, взгляд к зрителю.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3c17122/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/33-truman.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D25",
+    "name": "Дуайт Эйзенхауэр",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Дуайт Дэвид Эйзенхауэр",
+      "Dwight D. Eisenhower"
+    ],
+    "visualDescription": "Лысина на макушке, очень короткие волосы по бокам. Светлый пиджак, галстук с рисунком. Голова в три четверти.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3c17123/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/34-eisenhower.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D26",
+    "name": "Джеральд Форд",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Gerald Ford"
+    ],
+    "visualDescription": "Высокий открытый лоб, залысины, короткие волосы по бокам. Улыбка, тёмный пиджак и полосатый галстук.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppmsc.02800/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/38-ford.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D27",
+    "name": "Рональд Рейган",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Ronald Reagan"
+    ],
+    "visualDescription": "Густые тёмные волосы зачёсаны назад и приподняты у лба. Широкая улыбка, тёмный пиджак и нагрудный платок.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/cph.3a53308/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/40-reagan.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D28",
+    "name": "Барак Обама",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Barack Obama"
+    ],
+    "visualDescription": "Очень короткие тёмные волосы, вытянутое лицо. Сдержанная улыбка, тёмный пиджак, синий полосатый галстук и значок на лацкане.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppbd.00358/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/44-obama.jpg",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D29",
+    "name": "Джо Байден",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Джозеф Байден",
+      "Joe Biden"
+    ],
+    "visualDescription": "Короткие седые волосы, высокий лоб. Широкая улыбка, тёмный пиджак, синий галстук и светлый нагрудный платок.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppbd.01261/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/46-joe-biden.png",
+    "checkedAt": "2026-11-28"
+  },
+  {
+    "id": "D30",
+    "name": "Дональд Трамп",
+    "occupation": [
+      "президент США"
+    ],
+    "aliases": [
+      "Donald Trump"
+    ],
+    "visualDescription": "Светлые волосы зачёсаны набок, прядь уложена над лбом. Серьёзное выражение, тёмно-синий костюм, синий галстук и значок на лацкане.",
+    "sourceTitle": "Library of Congress · Presidential Portraits",
+    "sourceUrl": "https://www.loc.gov/resource/ppbd.11614/",
+    "portraitUrl": "https://www.loc.gov/static/portals/free-to-use/public-domain/presidential-portraits/47-donald-trump.jpg",
+    "checkedAt": "2026-11-28"
+  }
+]

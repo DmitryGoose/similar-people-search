@@ -13,5 +13,5 @@
 
 - [Архитектура](tech/architecture.md) — целевая схема и текущий прототип.
 - [API](tech/api.md) — контракт frontend/backend.
-- [Данные и качество](tech/data-and-quality.md) — корпус, BM25, метрики и этика.
+- [Данные и качество](tech/data-and-quality.md) — корпус, векторный поиск и метрики.
 - [Проверка](tech/verification.md) — сценарий демонстрации и чек-лист.
