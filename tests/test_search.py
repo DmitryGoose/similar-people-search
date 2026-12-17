@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 from PIL import Image
 
-from lookalike.assets import Gallery, download, load_gallery
+from lookalike.assets import INDEX_FILE, Gallery, download, fingerprint, load_gallery
 from lookalike.benchmark import retrieval_metrics
 from lookalike.prepare import prepare
 from lookalike.search import DEFAULT_CORPUS, VectorIndex, load_corpus
@@ -86,6 +86,19 @@ class ImageTests(unittest.TestCase):
 
 
 class AssetsTests(unittest.TestCase):
+    def test_gallery_rejects_vectors_in_the_previous_dimension(self):
+        with TemporaryDirectory() as directory:
+            cache = Path(directory)
+            np.savez(
+                cache / INDEX_FILE,
+                fingerprint=fingerprint(DEFAULT_CORPUS),
+                ids=np.array(["D01"]),
+                previews=np.array(["D01-0123456789abcdef.jpg"]),
+                vectors=np.ones((1, 384), dtype=np.float32),
+            )
+            with self.assertRaisesRegex(ValueError, "lookalike.prepare"):
+                load_gallery(DEFAULT_CORPUS, cache)
+
     def test_pinned_model_download_validates_sha256_before_caching(self):
         data = b"model content"
         with TemporaryDirectory() as directory:
