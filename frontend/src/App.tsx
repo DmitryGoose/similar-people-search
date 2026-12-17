@@ -11,11 +11,26 @@ type Person = {
 }
 
 type SearchResult = { gallerySize: number; results: Person[] }
+type SavedPerson = { id: string; name: string; score: number }
 
+const collectionKey = 'lookalike-collection'
 const maxSize = 10 * 1024 * 1024
 const allowed = ['image/jpeg', 'image/png', 'image/webp']
 const tones = ['amber', 'blue', 'violet']
 const formatScore = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 })
+
+function readCollection(): SavedPerson[] {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(collectionKey) ?? '[]')
+    if (!Array.isArray(stored)) return []
+    return stored.filter((person): person is SavedPerson =>
+      person && typeof person.id === 'string' && typeof person.name === 'string'
+      && typeof person.score === 'number' && Number.isFinite(person.score),
+    )
+  } catch {
+    return []
+  }
+}
 
 function App() {
   const [file, setFile] = useState<File | null>(null)
@@ -25,11 +40,20 @@ function App() {
   const [result, setResult] = useState<SearchResult | null>(null)
   const [source, setSource] = useState<Person | null>(null)
   const [saved, setSaved] = useState(false)
+  const [collection, setCollection] = useState(readCollection)
+  const [saveError, setSaveError] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const requestRef = useRef<AbortController | null>(null)
+  const sourceDialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
   useEffect(() => () => requestRef.current?.abort(), [])
+  useEffect(() => {
+    const dialog = sourceDialog.current
+    if (!source || !dialog) return
+    dialog.showModal()
+    return () => dialog.close()
+  }, [source])
 
   const validate = (next: File) => {
     if (!allowed.includes(next.type)) return 'Поддерживаются только JPG, PNG и WebP.'
@@ -50,6 +74,7 @@ function App() {
     setPreview(URL.createObjectURL(next))
     setError('')
     setSaved(false)
+    setSaveError('')
     setResult(null)
     setSource(null)
     setStatus('ready')
@@ -68,6 +93,7 @@ function App() {
     setPreview('')
     setError('')
     setSaved(false)
+    setSaveError('')
     setResult(null)
     setSource(null)
     setStatus('idle')
@@ -83,6 +109,7 @@ function App() {
     setError('')
     setResult(null)
     setSaved(false)
+    setSaveError('')
     setStatus('loading')
     try {
       const response = await fetch('/api/v1/search', { method: 'POST', body, signal: controller.signal })
@@ -106,10 +133,15 @@ function App() {
 
   const saveCollection = () => {
     if (!result?.results.length) return
-    localStorage.setItem('lookalike-collection', JSON.stringify(result.results.map(({ personId, name, score }) => (
-      { id: personId, name, score }
-    ))))
-    setSaved(true)
+    const next = result.results.map(({ personId, name, score }) => ({ id: personId, name, score }))
+    try {
+      localStorage.setItem(collectionKey, JSON.stringify(next))
+      setCollection(next)
+      setSaveError('')
+      setSaved(true)
+    } catch {
+      setSaveError('Браузер не смог сохранить подборку. Проверьте настройки хранения данных.')
+    }
   }
 
   return (
@@ -207,8 +239,8 @@ function App() {
           <section className="results" aria-live="polite">
             <div className="section-heading result-heading">
               <span className="section-number">02</span>
-              <div><p className="eyebrow">Результат поиска</p><h2>{result.results.length ? 'Похожие типажи' : 'Совпадений не найдено'}</h2></div>
-              <p>Карточки отсортированы по близости портретов в векторном поиске.</p>
+              <div><p className="eyebrow">Результат поиска</p><h2>Ближайшие портреты</h2></div>
+              <p>Результаты из текущего корпуса по убыванию балла сходства.</p>
             </div>
             <div className="summary-card"><span>✦</span><p><strong>Портретов в корпусе:</strong> {result.gallerySize}</p></div>
             <div className="result-grid">
@@ -222,7 +254,7 @@ function App() {
                   <div className="person-content">
                     <div className="person-title"><div><h3>{person.name}</h3><p>{person.occupation}</p></div><strong>{formatScore.format(person.score)}<small>сходство</small></strong></div>
                     <div className="score-track" aria-hidden="true"><span style={{ width: `${100 * Math.max(0, person.score)}%` }} /></div>
-                    <p className="explanation">{person.explanation}</p>
+                    <p className="explanation"><strong>Описание архивного портрета</strong><br />{person.explanation}</p>
                     <button className="card-button" onClick={() => setSource(person)}>Источник и детали <span>↗</span></button>
                   </div>
                 </article>
@@ -232,7 +264,19 @@ function App() {
               {result.results.length > 0 && <button className="primary-button" onClick={saveCollection}>{saved ? 'Подборка сохранена ✓' : 'Сохранить подборку'}</button>}
               <button className="secondary-button" onClick={clear}>Попробовать другое фото</button>
             </div>
+            {saveError && <p className="error-message" role="alert">{saveError}</p>}
           </section>
+        )}
+
+        {collection.length > 0 && (
+          <details className="saved-collection">
+            <summary>Сохранённая подборка</summary>
+            <ol>
+              {collection.map((person) => (
+                <li key={person.id}>{person.name} <strong>{formatScore.format(person.score)}</strong></li>
+              ))}
+            </ol>
+          </details>
         )}
 
         <section className="how" id="how">
@@ -252,18 +296,30 @@ function App() {
 
       <footer><span>LookAlike · НИРС · ИУ5-53б</span><span>Интерактивный прототип · 2026</span></footer>
 
-      {source && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setSource(null)}>
-          <section className="source-modal" role="dialog" aria-modal="true" aria-labelledby="source-title" onMouseDown={(e) => e.stopPropagation()}>
-            <button className="close-button" onClick={() => setSource(null)} aria-label="Закрыть">×</button>
+      <dialog ref={sourceDialog} className="source-modal" aria-labelledby="source-title"
+        onCancel={(event) => {
+          event.preventDefault()
+          setSource(null)
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            const bounds = event.currentTarget.getBoundingClientRect()
+            if (event.clientX < bounds.left || event.clientX > bounds.right
+                || event.clientY < bounds.top || event.clientY > bounds.bottom) setSource(null)
+          }
+        }}
+      >
+        {source && (
+          <>
+            <button className="close-button" onClick={() => setSource(null)} aria-label="Закрыть" autoFocus>×</button>
             <p className="eyebrow">Источник результата</p>
             <h2 id="source-title">{source.name}</h2>
             <p>{source.explanation}</p>
             <dl><div><dt>Документ</dt><dd>{source.sources[0].title}</dd></div><div><dt>Проверен</dt><dd>{source.sources[0].checkedAt}</dd></div></dl>
             <a className="primary-button link-button" href={source.sources[0].url} target="_blank" rel="noreferrer">Открыть источник <span>↗</span></a>
-          </section>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
     </div>
   )
 }

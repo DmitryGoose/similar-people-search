@@ -14,6 +14,18 @@ from .search import DEFAULT_CORPUS, load_corpus
 from .vision import PhotoError, decode_photo
 
 
+def load_portrait(url: str, cached_path: Path) -> Image.Image:
+    was_cached = cached_path.is_file()
+    data = download(url, cached_path)
+    try:
+        return decode_photo(data)
+    except PhotoError:
+        if not was_cached:
+            raise
+        fresh_data = download(url, cached_path, refresh=True)
+        return decode_photo(fresh_data)
+
+
 def prepare(corpus: Path, cache: Path) -> int:
     people = load_corpus(corpus)
     revision = fingerprint(corpus)
@@ -28,11 +40,16 @@ def prepare(corpus: Path, cache: Path) -> int:
         url_hash = hashlib.sha256(person.portrait_url.encode("utf-8")).hexdigest()[:16]
         source_file = cache / "originals" / f"{person.id}-{url_hash}.img"
         try:
-            data = download(person.portrait_url, source_file)
-        except OSError as error:
-            raise OSError(f"Не удалось скачать портрет {person.id}. {error}") from error
+            photo = load_portrait(person.portrait_url, source_file)
+        except (OSError, ValueError) as error:
+            skipped.append(f"{person.id}: DOWNLOAD_FAILED")
+            print(f"  {person.id} пропущен (DOWNLOAD_FAILED: {error})", flush=True)
+            continue
+        except PhotoError as error:
+            skipped.append(f"{person.id}: {error.code}")
+            print(f"  {person.id} пропущен ({error.code})", flush=True)
+            continue
         try:
-            photo = decode_photo(data)
             vector = encoder.encode(photo)
         except PhotoError as error:
             skipped.append(f"{person.id}: {error.code}")

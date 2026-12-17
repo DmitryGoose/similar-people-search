@@ -43,8 +43,8 @@ def write_atomically(path: Path, data: bytes):
             temporary.unlink(missing_ok=True)
 
 
-def download(url: str, path: Path, *, sha256: str | None = None) -> bytes:
-    if path.is_file():
+def download(url: str, path: Path, *, sha256: str | None = None, refresh: bool = False) -> bytes:
+    if not refresh and path.is_file():
         cached = path.read_bytes()
         if sha256 is None or hashlib.sha256(cached).hexdigest() == sha256:
             return cached
