@@ -15,17 +15,20 @@ from .vision import EMBEDDING_SIZE, MAX_IMAGE_BYTES, PortraitEncoder
 
 CACHE = ROOT / "data" / "cache"
 INDEX_FILE = "gallery.npz"
-PIPELINE_VERSION = "yunet-crop-dinov2-gray-v1"
+PIPELINE_VERSION = "yunet-crop-dinov2-base-gray-v2"
+DETECTOR_FILE = "yunet.onnx"
+ENCODER_FILE = "dinov2-base.onnx"
+MAX_MODEL_BYTES = 128 * 1024 * 1024
 MODEL_FILES = {
-    "yunet.onnx": (
+    DETECTOR_FILE: (
         "https://huggingface.co/opencv/opencv_zoo/resolve/d4938dfc9d4ec5d098bfa33e98b3f3345a236586"
         "/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
         "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
     ),
-    "dinov2-small.onnx": (
-        "https://huggingface.co/onnx-community/dinov2-small-ONNX/resolve/08c606e3123472a388efa59181b677d428f69bbd"
+    ENCODER_FILE: (
+        "https://huggingface.co/onnx-community/dinov2-base-ONNX/resolve/9a1732c724ef0847dcedf00d3d5a93f61dea0370"
         "/onnx/model_quantized.onnx",
-        "7cfc69bd1874d20b9dbecdab057f21aeac7b90c2f560bd0fb66af86c78024f62",
+        "553e226967f5a58344a9f5abbe4355acd8316ea96edff09b1cd478b0831d7ebd",
     ),
 }
 
@@ -43,14 +46,14 @@ def write_atomically(path: Path, data: bytes):
             temporary.unlink(missing_ok=True)
 
 
-def download(url: str, path: Path, *, sha256: str | None = None, refresh: bool = False) -> bytes:
-    if not refresh and path.is_file():
+def download(url: str, path: Path, *, sha256: str | None = None, refresh=False) -> bytes:
+    if path.is_file() and not refresh:
         cached = path.read_bytes()
         if sha256 is None or hashlib.sha256(cached).hexdigest() == sha256:
             return cached
     # The only downloads are public model weights and gallery images.
-    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LookAlikeResearch/1.0)"})
-    limit = 32 * 1024 * 1024 if sha256 else MAX_IMAGE_BYTES
+    request = Request(url, headers={"User-Agent": "LookAlikeResearch/2.0 (https://github.com/DmitryGoose/similar-people-search; educational dataset collection)"})
+    limit = MAX_MODEL_BYTES if sha256 else MAX_IMAGE_BYTES
     with urlopen(request, timeout=45) as response:
         data = response.read(limit + 1)
     if len(data) > limit:
@@ -62,7 +65,8 @@ def download(url: str, path: Path, *, sha256: str | None = None, refresh: bool =
 
 
 def model_paths(cache: Path) -> tuple[Path, Path]:
-    return cache / "models" / "yunet.onnx", cache / "models" / "dinov2-small.onnx"
+    models = cache / "models"
+    return models / DETECTOR_FILE, models / ENCODER_FILE
 
 
 def load_encoder(cache: Path) -> PortraitEncoder:

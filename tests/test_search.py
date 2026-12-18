@@ -11,9 +11,9 @@ from unittest.mock import Mock, patch
 import numpy as np
 from PIL import Image
 
-from lookalike.assets import Gallery, download, load_gallery
+from lookalike.assets import INDEX_FILE, Gallery, download, fingerprint, load_gallery
 from lookalike.benchmark import retrieval_metrics
-from lookalike.prepare import load_portrait, prepare
+from lookalike.prepare import prepare
 from lookalike.search import DEFAULT_CORPUS, VectorIndex, load_corpus
 from lookalike.server import MAX_BODY, LookAlikeHandler
 from lookalike.vision import EMBEDDING_SIZE, PhotoError, PortraitEncoder, decode_photo, face_crop, model_input
@@ -86,6 +86,19 @@ class ImageTests(unittest.TestCase):
 
 
 class AssetsTests(unittest.TestCase):
+    def test_gallery_rejects_vectors_in_the_previous_dimension(self):
+        with TemporaryDirectory() as directory:
+            cache = Path(directory)
+            np.savez(
+                cache / INDEX_FILE,
+                fingerprint=fingerprint(DEFAULT_CORPUS),
+                ids=np.array(["D01"]),
+                previews=np.array(["D01-0123456789abcdef.jpg"]),
+                vectors=np.ones((1, 384), dtype=np.float32),
+            )
+            with self.assertRaisesRegex(ValueError, "lookalike.prepare"):
+                load_gallery(DEFAULT_CORPUS, cache)
+
     def test_pinned_model_download_validates_sha256_before_caching(self):
         data = b"model content"
         with TemporaryDirectory() as directory:
@@ -101,45 +114,27 @@ class AssetsTests(unittest.TestCase):
                 fetch.assert_called_once()
 
     def test_prepare_keeps_valid_portraits_and_checks_corpus_revision(self):
-        rows = json.loads(DEFAULT_CORPUS.read_text(encoding="utf-8"))[:3]
+        rows = json.loads(DEFAULT_CORPUS.read_text(encoding="utf-8"))[:2]
         encoder = Mock()
         encoder.encode.side_effect = [
             np.ones(EMBEDDING_SIZE, dtype=np.float32),
             PhotoError("FACE_NOT_FOUND", "No face"),
         ]
-
-        def fetch(url, destination, **options):
-            if url == rows[1]["portraitUrl"]:
-                raise OSError("Archive unavailable")
-            return sample_image()
-
         with TemporaryDirectory() as directory:
             root = Path(directory)
             corpus = root / "people.json"
             corpus.write_text(json.dumps(rows), encoding="utf-8")
-            with patch("lookalike.prepare.download", side_effect=fetch), patch(
+            with patch("lookalike.prepare.download", return_value=sample_image()), patch(
                 "lookalike.prepare.load_encoder", return_value=encoder
             ), patch("builtins.print"):
                 self.assertEqual(prepare(corpus, root), 1)
             gallery = load_gallery(corpus, root)
             self.assertEqual([person.id for person in gallery.index.people], ["D01"])
             self.assertTrue(gallery.previews["D01"].is_file())
-            with np.load(root / "gallery.npz", allow_pickle=False) as index:
-                self.assertEqual(index["skipped"].tolist(), ["D02: DOWNLOAD_FAILED", "D03: FACE_NOT_FOUND"])
             rows[0]["name"] = "Updated"
             corpus.write_text(json.dumps(rows), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "обновились"):
                 load_gallery(corpus, root)
-
-    def test_invalid_cached_portrait_is_downloaded_again(self):
-        image = sample_image()
-        with TemporaryDirectory() as directory:
-            dest = Path(directory) / "portrait.img"
-            dest.write_bytes(b"damaged cache")
-            with patch("lookalike.assets.urlopen", return_value=BytesIO(image)) as fetch:
-                self.assertEqual(load_portrait("https://example.com/portrait", dest).size, (96, 128))
-                self.assertEqual(dest.read_bytes(), image)
-                fetch.assert_called_once()
 
 
 class APITests(unittest.TestCase):

@@ -1,0 +1,305 @@
+{
+  "mode": "real-model-http-self-retrieval",
+  "gallerySize": 2116,
+  "embeddingSize": 768,
+  "samples": 20,
+  "passed": true,
+  "frontendHttpStatus": 200,
+  "portraitPreviewPassed": true,
+  "selfRecallAt5": 1.0,
+  "medianLatencyMs": 244.3,
+  "negativeCases": {
+    "invalidImage": {
+      "status": 400,
+      "code": "INVALID_IMAGE",
+      "passed": true
+    },
+    "multipleFaces": {
+      "status": 422,
+      "code": "MULTIPLE_FACES",
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "status": 200,
+      "ranking": [
+        "D01",
+        "D03",
+        "D02",
+        "D06",
+        "D05"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 237.6
+    },
+    {
+      "id": "R094",
+      "status": 200,
+      "ranking": [
+        "R094",
+        "W71275",
+        "W739542",
+        "W191084",
+        "R178"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 256.7
+    },
+    {
+      "id": "R267",
+      "status": 200,
+      "ranking": [
+        "R267",
+        "W185465",
+        "W18263",
+        "W9912",
+        "W189226"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 280.3
+    },
+    {
+      "id": "W64842210",
+      "status": 200,
+      "ranking": [
+        "W64842210",
+        "W122945522",
+        "W4699624",
+        "W17581426",
+        "W5041674"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 256.8
+    },
+    {
+      "id": "W179041",
+      "status": 200,
+      "ranking": [
+        "W179041",
+        "W76717",
+        "W229166",
+        "W41351",
+        "W179414"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 255.7
+    },
+    {
+      "id": "W295498",
+      "status": 200,
+      "ranking": [
+        "W295498",
+        "W335184",
+        "W64842210",
+        "W244674",
+        "W41422"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 268.4
+    },
+    {
+      "id": "W38459860",
+      "status": 200,
+      "ranking": [
+        "W38459860",
+        "W131923616",
+        "R263",
+        "W125261015",
+        "W526067"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 248.9
+    },
+    {
+      "id": "W122829359",
+      "status": 200,
+      "ranking": [
+        "W122829359",
+        "W182763",
+        "W67200172",
+        "W43416",
+        "W4756213"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 242.5
+    },
+    {
+      "id": "W165518",
+      "status": 200,
+      "ranking": [
+        "W165518",
+        "W28418249",
+        "W97246446",
+        "W15994400",
+        "W7427543"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 234.5
+    },
+    {
+      "id": "W180885",
+      "status": 200,
+      "ranking": [
+        "W180885",
+        "W6551465",
+        "W15830977",
+        "W6173377",
+        "W5106077"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 224.4
+    },
+    {
+      "id": "W1371417",
+      "status": 200,
+      "ranking": [
+        "W1371417",
+        "W152272",
+        "D19",
+        "W5077505",
+        "W1824249"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 247.9
+    },
+    {
+      "id": "W111674728",
+      "status": 200,
+      "ranking": [
+        "W111674728",
+        "W134963479",
+        "W28047771",
+        "W1387603",
+        "W7925758"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 242.9
+    },
+    {
+      "id": "W193517",
+      "status": 200,
+      "ranking": [
+        "W193517",
+        "W122945522",
+        "W184885",
+        "W132616",
+        "W182580"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 246.4
+    },
+    {
+      "id": "W4293",
+      "status": 200,
+      "ranking": [
+        "W4293",
+        "W192682",
+        "R252",
+        "W58444",
+        "W11396767"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 243.6
+    },
+    {
+      "id": "W5408146",
+      "status": 200,
+      "ranking": [
+        "W5408146",
+        "W15450532",
+        "W3992101",
+        "W21264382",
+        "W5541198"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 230.6
+    },
+    {
+      "id": "W3702786",
+      "status": 200,
+      "ranking": [
+        "W3702786",
+        "W21620673",
+        "W3595191",
+        "W182408",
+        "W24851854"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 237.9
+    },
+    {
+      "id": "W1346568",
+      "status": 200,
+      "ranking": [
+        "W1346568",
+        "W5110905",
+        "W4661550",
+        "R077",
+        "W81716"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 236.9
+    },
+    {
+      "id": "W2750636",
+      "status": 200,
+      "ranking": [
+        "W2750636",
+        "W8010741",
+        "W137823885",
+        "W3551301",
+        "W1425739"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 237.1
+    },
+    {
+      "id": "W1321739",
+      "status": 200,
+      "ranking": [
+        "W1321739",
+        "W2061166",
+        "W150943",
+        "R326",
+        "R161"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 245.1
+    },
+    {
+      "id": "W11831905",
+      "status": 200,
+      "ranking": [
+        "W11831905",
+        "W641612",
+        "W32788",
+        "W120808500",
+        "W515587"
+      ],
+      "selfInTop5": true,
+      "passed": true,
+      "latencyMs": 253.5
+    }
+  ]
+}
