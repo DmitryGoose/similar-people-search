@@ -154,7 +154,6 @@ function App() {
         <nav aria-label="Основная навигация">
           <a href="#how">Как это работает</a>
           <a href="#safety">Ограничения</a>
-          <span className="prototype-badge">Прототип</span>
         </nav>
       </header>
 
@@ -294,7 +293,7 @@ function App() {
         </section>
       </main>
 
-      <footer><span>LookAlike · НИРС · ИУ5-53б</span><span>Интерактивный прототип · 2026</span></footer>
+      <footer><span>LookAlike · НИРС · ИУ5-53б</span><span>2026</span></footer>
 
       <dialog ref={sourceDialog} className="source-modal" aria-labelledby="source-title"
         onCancel={(event) => {
